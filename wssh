@@ -1,0 +1,2 @@
+#!/bin/sh
+ssh -o ServerAliveInterval=11 -o ServerAliveCountMax=7 -o ProxyCommand="websocat --binary --exit-on-eof stdio: \"wss://%h/.well-known/sshd-websocket/\"" "$@"
