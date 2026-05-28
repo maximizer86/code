@@ -1,0 +1,1 @@
+ForceCommand s="systemd-run --user --quiet --send-sighup --collect --wait --pipe --pty"; t="--setenv=TERM=${TERM}"; XDG_RUNTIME_DIR="/run/user/${UID}"; export XDG_RUNTIME_DIR; unset TERM; if [ -n "${SSH_ORIGINAL_COMMAND}" ]; then exec ${s} "${t}" "${SHELL}" -c "${SSH_ORIGINAL_COMMAND}"; else exec ${s} "${t}" "${SHELL}" -l; fi;
